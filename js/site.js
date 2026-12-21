@@ -38,11 +38,21 @@
     ask();
   }
 
-  // Enquiry form -> email
+  // Enquiry form -> Live (a Lead, source website, emailed to info@skillready.com.au); email app only if Live can't be reached
   var f=document.getElementById('enquiry');
   if(f){f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f),l=[];
-    d.forEach(function(v,k){if(v)l.push(k+': '+v);});
-    var subj='ICAM course enquiry'+(d.get('Company')?' – '+d.get('Company'):'');
-    window.location.href='mailto:info@skillready.com.au?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(l.join('\n'));
-    document.getElementById('okmsg').classList.add('show');});}
+    if(d.get('_gotcha'))return;
+    var ok=document.getElementById('okmsg'),b=f.querySelector('button[type=submit]');
+    function mailto(){d.forEach(function(v,k){if(v&&k!=='_gotcha')l.push(k+': '+v);});
+      var subj='ICAM course enquiry'+(d.get('Company')?' – '+d.get('Company'):'');
+      ok.innerHTML=ok.getAttribute('data-mail');ok.classList.add('show');
+      window.location.href='mailto:info@skillready.com.au?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(l.join('\n'));}
+    if(!ok.getAttribute('data-mail'))ok.setAttribute('data-mail',ok.innerHTML);
+    var body={name:(d.get('Name')||'').trim(),email:(d.get('Email')||'').trim(),phone:d.get('Phone')||'',company:d.get('Company')||'',option:d.get('Option')||'',people:d.get('Participants')||'',location:d.get('Location')||'',message:d.get('Message')||'',page:location.pathname};
+    b.disabled=true;b.textContent='Sending...';
+    fetch('https://live.skillready.com.au/api/public/enquiry',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){if(!r.ok)throw 0;b.disabled=false;b.textContent='Send enquiry';f.reset();
+        ok.innerHTML='<strong>Thanks, we\u2019ve received your enquiry.</strong> We\u2019ll be in touch soon. If it\u2019s urgent, call <a href="tel:+61436377883">0436 377 883</a>.';ok.classList.add('show');})
+      .catch(function(){b.disabled=false;b.textContent='Send enquiry';mailto();});
+  });}
 })();

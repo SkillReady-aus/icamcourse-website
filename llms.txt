@@ -13,7 +13,7 @@
 - Includes access to the SkillReady ICAM Field Investigator practice app (training tool, not for live investigations)
 - Tectra Australia Pty Ltd, RTO 40889.
 - Contact: 0436 377 883 · info@skillready.com.au
-- Booking: https://v2.rtopilot.com.au/enrol/SKILL/courses/cmppbdop608bvj60tsysuwari
+- Book a public date and pay online: https://www.icamcourse.com.au/book/
 
 ## Pages
 - [Home](https://www.icamcourse.com.au/): overview, options and quick answers

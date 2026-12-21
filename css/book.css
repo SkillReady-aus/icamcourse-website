@@ -1,0 +1,66 @@
+/* Online booking (book/): dates and seats from SkillReady Live, payment by PayPal. Dark panel to match the booking script. */
+.bk-area{--amber:#f2a900;--fs-base:1rem;--fs-lg:clamp(1.125rem,1rem + .4vw,1.3rem);--fs-sm:.9375rem;--fs-xl:clamp(1.9rem,1.3rem + 2vw,2.8rem);--fs-xs:.8125rem;--line:#3a3a3a;--muted:#c9c2b4;--panel:#2e2e2e;--r:14px;--text:#f6f2ea;background:var(--charcoal);color:var(--text);padding-bottom:clamp(2.5rem,6vw,4rem)}
+.bk-area h1,.bk-area h2,.bk-area h3{color:#fff}
+.bk-area .crumbs,.bk-area .crumbs a{color:#d9d2c3}
+.bk-area a{color:var(--amber)}
+.bk-area .btn,.bk-area .btn-amber{background:var(--amber);color:#1b1b1b}
+.bk-area .eyebrow{color:var(--amber)}
+.form{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:clamp(1.3rem,3vw,2.2rem);display:grid;gap:1rem}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form label{display:grid;gap:.4rem;font-size:var(--fs-xs);font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.form input,.form select,.form textarea{font:inherit;font-size:var(--fs-base);text-transform:none;letter-spacing:0;color:var(--text);background:#0a0a0a;border:1px solid #333;border-radius:8px;padding:.75rem .85rem;width:100%}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px rgba(254,189,87,.2)}
+.form input[aria-invalid=true]{border-color:#ff7a6b}
+.form .btn{justify-self:start}
+.form__err{color:#ff9a8d;font-size:var(--fs-sm);margin:0}
+.form__ok{display:grid;gap:.2rem;background:rgba(254,189,87,.1);border:1px solid var(--amber);border-radius:8px;padding:1rem;font-size:var(--fs-sm)}
+.form__ok span{color:var(--muted)}
+.form label.tkp__c{display:grid;grid-template-columns:1.1rem 1fr auto;align-items:center;gap:.7rem;text-transform:none;letter-spacing:0;font-weight:500;font-size:var(--fs-sm);color:var(--text);padding:.55rem .6rem;border-radius:6px;cursor:pointer}
+.form label.tkp__c:hover{background:#1c1c1c}
+.form label.tkp__c input{width:1.05rem;height:1.05rem;padding:0;margin:0;accent-color:var(--amber)}
+.form label.tkp__c:has(input:checked){background:rgba(254,189,87,.12)}
+/* booking (book-s26.html) */
+.bk{padding-top:clamp(2rem,5vw,3.5rem)}
+.bk__h1{font-size:var(--fs-xl);margin-bottom:.4em}
+.bk__lede{color:var(--muted);max-width:60ch}
+.bk__lede strong{color:var(--text)}
+.bk__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1rem,3vw,2rem);align-items:start;margin-top:1.5rem}
+.bk__step{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:clamp(1.1rem,3vw,1.8rem)}
+.bk__step .form{background:none;border:0;padding:0}
+.bk__h2{font-size:var(--fs-lg);display:flex;align-items:center;gap:.6rem}
+.bk__h2 span{display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--amber);color:#000;font-size:var(--fs-sm)}
+.bk__muted{color:var(--muted)}
+.bk__small{font-size:var(--fs-xs);margin-top:.8rem}
+.bk__other{margin-top:1.5rem}
+.bk__picked{background:#0a0a0a;border:1px solid var(--line);border-radius:8px;padding:.7rem .9rem;font-size:var(--fs-sm)}
+.bk__modes{border:0;padding:0;margin:0;display:grid;gap:.6rem}
+.bk__modes legend{font-size:var(--fs-xs);font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.4rem}
+.form .bk__mode{display:flex;gap:.7rem;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:var(--fs-sm);color:var(--text);background:#0a0a0a;border:1px solid #333;border-radius:8px;padding:.8rem .9rem;cursor:pointer;min-height:48px}
+.form .bk__mode input{width:1.2rem;height:1.2rem;margin-top:.15rem;accent-color:var(--amber);flex:none}
+.bk__mode small{display:block;color:var(--muted);font-weight:400}
+.bk__mode:has(input:checked){border-color:var(--amber)}
+.bk__sum{display:grid;gap:.4rem;margin:0 0 1.2rem;font-size:var(--fs-sm)}
+.bk__sum div{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding-bottom:.4rem}
+.bk__sum dt{color:var(--muted)}
+.bk__sum dd{margin:0;text-align:right}
+.bk__total{font-weight:700;font-size:var(--fs-base);border-bottom:0!important}
+.bk__total dd{color:var(--amber)}
+.bk__back{background:none;border:0;color:var(--amber);font:inherit;font-size:var(--fs-sm);margin-top:.8rem;cursor:pointer;padding:.5rem 0;text-decoration:underline}
+.bk__done{grid-column:1/-1;border-color:var(--amber)}
+.cal__head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.8rem}
+.cal__nav{background:#0a0a0a;border:1px solid #333;color:var(--text);width:44px;height:44px;border-radius:50%;font-size:1.4rem;cursor:pointer}
+.cal__nav:disabled{opacity:.3;cursor:default}
+.cal__grid{display:grid;grid-template-columns:repeat(7,1fr);gap:.35rem}
+.cal__dow{font-size:var(--fs-xs);color:var(--muted);text-align:center;padding-bottom:.2rem}
+.cal__day{min-height:52px;border-radius:8px;display:grid;place-items:center;align-content:center;font-size:var(--fs-sm);font-family:inherit}
+.cal__day--off{color:#555}
+.cal__day--open{background:#0a0a0a;border:1px solid var(--amber);color:var(--text);cursor:pointer;padding:.3rem 0}
+.cal__day--open small{font-size:.68rem;color:var(--amber);line-height:1.1}
+.cal__day--open:hover,.cal__day.is-sel{background:var(--amber);color:#000}
+.cal__day--open:hover small,.cal__day.is-sel small{color:#000}
+.cal__day--full{border-color:#444;color:#777;cursor:not-allowed}
+.cal__day--full small{color:#777}
+@media (max-width:860px){.bk__grid{grid-template-columns:1fr}}
+/* PayPal box: PayPal's card form uses dark text, so give it a light panel to sit on */
+#ppBox, #tBtns { background: #fff; border-radius: 12px; padding: 16px; margin-top: 12px; color-scheme: light; }
+#ppBox:empty, #tBtns:empty { padding: 0; background: none; }.bk-area [hidden]{display:none!important}

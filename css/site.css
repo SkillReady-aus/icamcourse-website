@@ -216,4 +216,4 @@ ol.steps{padding:0;margin:0}
 .tldr__k{margin:0 0 .35rem;font-family:var(--font-display);font-weight:800;letter-spacing:.08em;font-size:var(--text-sm);color:var(--amber)!important}
 .tldr ul{margin:0;padding:0;list-style:none;display:grid;gap:.4rem}
 .tldr li{color:#e5ddcd;font-size:1rem;line-height:1.5}
-.tldr b{color:#fff}
+.tldr b{color:var(--amber)}

@@ -210,3 +210,10 @@ ol.steps{padding:0;margin:0}
 @media (max-width:640px){.hero-duo .duo{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.doors{grid-template-columns:1fr}}
 .hero-duo .duo picture+picture img{filter:brightness(.86)}
 
+
+/* TL;DR summary box */
+.tldr{margin-top:1.6rem;max-width:62ch;border-left:4px solid var(--amber);background:rgba(255,255,255,.06);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:.9rem 1.1rem}
+.tldr__k{margin:0 0 .35rem;font-family:var(--font-display);font-weight:800;letter-spacing:.08em;font-size:var(--text-sm);color:var(--amber)!important}
+.tldr ul{margin:0;padding:0;list-style:none;display:grid;gap:.4rem}
+.tldr li{color:#e5ddcd;font-size:1rem;line-height:1.5}
+.tldr b{color:#fff}
